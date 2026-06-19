@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Commerce | Plantilla Ecommerce</title>
+  <link rel="stylesheet" href="ecommerce-template.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Aura Commerce inicio">
+      <span class="brand-mark">A</span>
+      <span>Aura Commerce</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegacion principal">
+      <a href="#catalogo">Catalogo</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button" id="searchToggle" type="button" aria-label="Buscar">?</button>
+      <button class="cart-button" id="cartToggle" type="button" aria-label="Abrir carrito">
+        <span>Carrito</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/Items%20Wintopay%20v1/poleron1.jpg" alt="">
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Nueva temporada</p>
+        <h1>Aura Commerce</h1>
+        <p>Una experiencia de compra premium con catalogo filtrable, carrito inteligente, checkout, confianza, reviews y secciones listas para vender.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#catalogo">Comprar ahora</a>
+          <a class="secondary-link" href="#colecciones">Ver colecciones</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" id="beneficios" aria-label="Beneficios de compra">
+      <article>
+        <strong>Envio 24/48h</strong>
+        <span>Seguimiento automatico y despacho express.</span>
+      </article>
+      <article>
+        <strong>Pago seguro</strong>
+        <span>Tarjetas, transferencia y billeteras digitales.</span>
+      </article>
+      <article>
+        <strong>Cambios faciles</strong>
+        <span>30 dias para cambiar talla, color o producto.</span>
+      </article>
+      <article>
+        <strong>Soporte real</strong>
+        <span>Atencion pre y post venta desde la tienda.</span>
+      </article>
+    </section>
+
+    <section class="section-shell" id="colecciones">
+      <div class="section-heading">
+        <p class="eyebrow">Colecciones</p>
+        <h2>Entradas rapidas para comprar mejor</h2>
+      </div>
+      <div class="collection-grid">
+        <a class="collection-tile wide" href="#catalogo" data-filter-link="Ropa">
+          <img src="assets/Items%20Wintopay%20v1/polera1.jpg" alt="Polera premium">
+          <span>Ropa premium</span>
+        </a>
+        <a class="collection-tile" href="#catalogo" data-filter-link="Accesorios">
+          <img src="assets/Items%20Wintopay%20v1/gorra1.jpg" alt="Gorra urbana">
+          <span>Accesorios</span>
+        </a>
+        <a class="collection-tile" href="#catalogo" data-filter-link="Tecnologia">
+          <img src="assets/Items%20Wintopay%20v1/Celu1.jpg" alt="Smartphone">
+          <span>Tecnologia</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="shop-layout" id="catalogo">
+      <aside class="filters" aria-label="Filtros de catalogo">
+        <div class="filters-header">
+          <h2>Catalogo</h2>
+          <button id="clearFilters" type="button">Limpiar</button>
+        </div>
+
+        <label class="search-field" id="searchPanel">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="Producto, categoria, color">
+        </label>
+
+        <fieldset>
+          <legend>Categoria</legend>
+          <label><input type="radio" name="category" value="Todos" checked> Todos</label>
+          <label><input type="radio" name="category" value="Ropa"> Ropa</label>
+          <label><input type="radio" name="category" value="Accesorios"> Accesorios</label>
+          <label><input type="radio" name="category" value="Tecnologia"> Tecnologia</label>
+          <label><input type="radio" name="category" value="Hogar"> Hogar</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Precio maximo</legend>
+          <input id="priceRange" type="range" min="5000" max="599990" value="599990" step="5000">
+          <output id="priceOutput">$599.990</output>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferencias</legend>
+          <label><input id="stockOnly" type="checkbox"> Solo con stock</label>
+          <label><input id="saleOnly" type="checkbox"> En oferta</label>
+        </fieldset>
+      </aside>
+
+      <section class="products-area" aria-label="Productos">
+        <div class="toolbar">
+          <span id="productCount">0 productos</span>
+          <label>
+            Ordenar
+            <select id="sortSelect">
+              <option value="featured">Destacados</option>
+              <option value="price-low">Menor precio</option>
+              <option value="price-high">Mayor precio</option>
+              <option value="rating">Mejor evaluados</option>
+            </select>
+          </label>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </section>
+
+    <section class="section-shell split-section">
+      <div>
+        <p class="eyebrow">Checkout listo</p>
+        <h2>Convierte visitas en pedidos completos</h2>
+        <p>La plantilla incluye carrito lateral, calculo de subtotal, descuento, envio, resumen de compra, botones de compra, mensajes de confianza y estados vacios.</p>
+      </div>
+      <div class="checkout-preview">
+        <div><span>Subtotal</span><strong id="previewSubtotal">$0</strong></div>
+        <div><span>Descuento</span><strong>-10%</strong></div>
+        <div><span>Envio</span><strong>Gratis</strong></div>
+        <div class="total"><span>Total estimado</span><strong id="previewTotal">$0</strong></div>
+      </div>
+    </section>
+
+    <section class="section-shell" id="opiniones">
+      <div class="section-heading">
+        <p class="eyebrow">Opiniones</p>
+        <h2>Prueba social para vender con confianza</h2>
+      </div>
+      <div class="review-grid">
+        <article>
+          <strong>Camila R.</strong>
+          <span>5/5</span>
+          <p>La ficha de producto se siente clara, rapida y confiable. Perfecta para lanzar una tienda seria.</p>
+        </article>
+        <article>
+          <strong>Matias V.</strong>
+          <span>5/5</span>
+          <p>Filtros, carrito y resumen de compra en una sola plantilla. Ahorra muchisimo tiempo.</p>
+        </article>
+        <article>
+          <strong>Antonia P.</strong>
+          <span>4/5</span>
+          <p>Visual premium sin sacrificar conversion: buenas jerarquias, fotos grandes y acciones visibles.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell faq-section" id="faq">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>Preguntas antes de comprar</h2>
+      </div>
+      <details open>
+        <summary>Que incluye esta plantilla?</summary>
+        <p>Home, beneficios, colecciones, catalogo filtrable, cards de producto, carrito, quick view, checkout preview, reviews, newsletter y FAQ.</p>
+      </details>
+      <details>
+        <summary>Se puede conectar a un backend?</summary>
+        <p>Si. Los productos estan en JavaScript para que puedas reemplazarlos por una API, CMS, Firebase, Shopify headless u otra fuente.</p>
+      </details>
+      <details>
+        <summary>Es responsive?</summary>
+        <p>Si. El layout adapta filtros, catalogo, hero, carrito y colecciones para celular, tablet y escritorio.</p>
+      </details>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">Club privado</p>
+        <h2>Ofertas, lanzamientos y reposiciones</h2>
+      </div>
+      <form>
+        <input type="email" placeholder="tu@email.com" aria-label="Correo electronico">
+        <button type="submit">Suscribirme</button>
+      </form>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">Tu compra</p>
+        <h2>Carrito</h2>
+      </div>
+      <button class="icon-button" id="closeCart" type="button" aria-label="Cerrar carrito">x</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary">
+      <div><span>Subtotal</span><strong id="cartSubtotal">$0</strong></div>
+      <div><span>Envio</span><strong id="cartShipping">Gratis</strong></div>
+      <div><span>Total</span><strong id="cartTotal">$0</strong></div>
+      <button type="button">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <dialog class="quick-view" id="quickView">
+    <button class="icon-button close-dialog" id="closeQuickView" type="button" aria-label="Cerrar vista rapida">x</button>
+    <div id="quickViewContent"></div>
+  </dialog>
+
+  <script src="ecommerce-template.js"></script>
+</body>
+</html>
